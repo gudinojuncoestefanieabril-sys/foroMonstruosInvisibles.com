@@ -119,6 +119,9 @@ function mostrarForo() {
     if (usuarioData) {
         document.getElementById('saludo-usuario').textContent = `Hola, ${usuarioData.nombre}`;
     }
+    
+    // Cargar testimonios desde Firebase
+    cargarTestimonios();
 }
 
 // Manejar form de bienvenida
@@ -193,6 +196,75 @@ function updateContador() {
     }
 }
 
+// Cargar testimonios desde Firebase
+async function cargarTestimonios() {
+    const container = document.getElementById('testimonios-container');
+    
+    try {
+        const snapshot = await testimoniosRef.orderBy('creado_en', 'desc').get();
+        
+        if (snapshot.empty) {
+            container.innerHTML = `
+                <div class="sin-testimonios">
+                    <h3>Sé el primero en compartir tu historia.</h3>
+                    <p>Tu experiencia puede ayudar a otros que están pasando por situaciones similares.</p>
+                </div>
+            `;
+            return;
+        }
+        
+        container.innerHTML = '';
+        
+        for (const doc of snapshot.docs) {
+            const testimonio = doc.data();
+            const testimonioId = doc.id;
+            
+            // Contar respuestas
+            const respuestasSnapshot = await respuestasRef.where('testimonio_id', '==', testimonioId).get();
+            const numRespuestas = respuestasSnapshot.size;
+            
+            // Crear extracto
+            const extracto = testimonio.contenido.length > 200 
+                ? testimonio.contenido.substring(0, 200) + '...' 
+                : testimonio.contenido;
+            
+            const card = document.createElement('div');
+            card.className = 'testimonio-card';
+            card.innerHTML = `
+                <div class="testimonio-header">
+                    <div>
+                        <div class="testimonio-autor">
+                            ${testimonio.es_anonimo ? 'Anónimo' : testimonio.nombre}
+                        </div>
+                        <div class="testimonio-info">
+                            ${testimonio.edad} años, ${testimonio.genero}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonio-extracto">
+                    ${extracto.replace(/\n/g, '<br>')}
+                </div>
+                
+                <div class="testimonio-footer">
+                    <span class="respuestas-count">${numRespuestas} respuesta(s)</span>
+                    <a href="testimonio.html?id=${testimonioId}" class="btn-leer">Leer historia completa</a>
+                </div>
+            `;
+            
+            container.appendChild(card);
+        }
+    } catch (error) {
+        console.error('Error al cargar testimonios:', error);
+        container.innerHTML = `
+            <div class="sin-testimonios">
+                <h3>Error al cargar testimonios</h3>
+                <p>Por favor, intenta recargar la página.</p>
+            </div>
+        `;
+    }
+}
+
 // Manejar form de testimonio
 async function handleTestimonio(e) {
     e.preventDefault();
@@ -206,35 +278,28 @@ async function handleTestimonio(e) {
         return;
     }
     
-    // Crear FormData para enviar como POST
-    const postData = new FormData();
-    postData.append('nombre', usuarioData.nombre);
-    postData.append('edad', usuarioData.edad);
-    postData.append('genero', usuarioData.genero);
-    postData.append('contenido', historia);
-    postData.append('es_anonimo', esAnonimo);
-    
     try {
-        const response = await fetch('guardar_testimonio.php', {
-            method: 'POST',
-            body: postData
+        // Guardar en Firebase
+        await testimoniosRef.add({
+            nombre: usuarioData.nombre,
+            edad: usuarioData.edad,
+            genero: usuarioData.genero,
+            contenido: historia,
+            es_anonimo: esAnonimo === '1',
+            creado_en: firebase.firestore.FieldValue.serverTimestamp()
         });
         
-        const result = await response.json();
+        cerrarModal();
+        mostrarMensaje('¡Tu historia ha sido publicada exitosamente!', 'exito');
         
-        if (result.ok) {
-            cerrarModal();
-            mostrarMensaje('¡Tu historia ha sido publicada exitosamente!', 'exito');
-            // Recargar testimonios
-            setTimeout(() => {
-                location.reload();
-            }, 2000);
-        } else {
-            mostrarMensaje('Error al publicar la historia: ' + result.error, 'error');
-        }
+        // Recargar testimonios
+        setTimeout(() => {
+            cargarTestimonios();
+        }, 1000);
+        
     } catch (error) {
         console.error('Error:', error);
-        mostrarMensaje('Error al conectar con el servidor', 'error');
+        mostrarMensaje('Error al publicar la historia', 'error');
     }
 }
 

@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Reglas para la colección de testimonios
+    match /testimonios/{testimonioId} {
+      // Permitir lectura a todos
+      allow read: if true;
+      
+      // Permitir crear testimonios
+      allow create: if request.resource.data.keys().hasAll(['nombre', 'edad', 'genero', 'contenido', 'es_anonimo', 'creado_en'])
+                    && request.resource.data.edad is int
+                    && request.resource.data.edad >= 18
+                    && request.resource.data.edad <= 45
+                    && request.resource.data.nombre is string
+                    && request.resource.data.genero is string
+                    && request.resource.data.contenido is string
+                    && request.resource.data.contenido.size() >= 50
+                    && request.resource.data.es_anonimo is bool;
+      
+      // No permitir actualizar ni eliminar
+      allow update, delete: if false;
+    }
+    
+    // Reglas para la colección de respuestas
+    match /respuestas/{respuestaId} {
+      // Permitir lectura a todos
+      allow read: if true;
+      
+      // Permitir crear respuestas
+      allow create: if request.resource.data.keys().hasAll(['testimonio_id', 'nombre', 'contenido', 'es_anonimo', 'creado_en'])
+                    && request.resource.data.testimonio_id is string
+                    && request.resource.data.nombre is string
+                    && request.resource.data.contenido is string
+                    && request.resource.data.contenido.size() >= 20
+                    && request.resource.data.es_anonimo is bool
+                    && exists(/databases/$(database)/documents/testimonios/$(request.resource.data.testimonio_id));
+      
+      // No permitir actualizar ni eliminar
+      allow update, delete: if false;
+    }
+  }
+}
