@@ -1,0 +1,1414 @@
+/* TARJETAS Y CONTENEDORES */
+.bienvenida-contenido,
+.testimonio-card,
+.testimonio-principal,
+.seccion-respuestas,
+.formulario-respuesta,
+.usuario-info,
+.sin-testimonios,
+.no-encontrado {
+    background: var(--tarjeta-blanca);
+    border-radius: 20px;
+    box-shadow: var(--sombra-pronunciada);
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bienvenida-contenido::before,
+.testimonio-card::before,
+.testimonio-principal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.testimonio-card:hover::before {
+    opacity: 1;
+}
+
+/* PANTALLA DE BIENVENIDA */
+.bienvenida {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(196, 119, 90, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(196, 119, 90, 0.1) 0%, transparent 50%);
+}
+
+.bienvenida-contenido {
+    padding: 50px 40px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    animation: slideInUp 0.8s ease-out;
+}
+
+.bienvenida h1 {
+    font-size: 2.8rem;
+    color: var(--acento-terracota);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.bienvenida .subtitulo {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    opacity: 0.8;
+    font-weight: 300;
+}
+
+/* FORMULARIOS */
+.form-grupo {
+    margin-bottom: 25px;
+    text-align: left;
+    position: relative;
+}
+
+.form-grupo label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--texto-oscuro);
+    font-size: 0.95rem;
+}
+
+.form-grupo input,
+.form-grupo select,
+.textarea-historia,
+.textarea-respuesta {
+    width: 100%;
+    padding: 15px 18px;
+    border: 2px solid #E8E8E8;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.form-grupo input:focus,
+.form-grupo select:focus,
+.textarea-historia:focus,
+.textarea-respuesta:focus {
+    outline: none;
+    border-color: var(--acento-terracota);
+    box-shadow: 0 0 0 4px rgba(196, 119, 90, 0.1);
+    transform: translateY(-2px);
+}
+
+/* BOTONES */
+.btn-principal,
+.btn-secundario,
+.btn-compartir,
+.btn-leer,
+.btn-volver,
+.btn-enviar {
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-principal,
+.btn-compartir,
+.btn-leer,
+.btn-volver,
+.btn-enviar {
+    background: var(--gradiente-header);
+    color: white;
+    padding: 16px 32px;
+    box-shadow: 0 4px 16px rgba(196, 119, 90, 0.3);
+}
+
+.btn-principal {
+    width: 100%;
+}
+
+.btn-principal::before,
+.btn-compartir::before,
+.btn-leer::before,
+.btn-volver::before,
+.btn-enviar::before {
+    content: '✨';
+    margin-right: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn-principal:hover,
+.btn-compartir:hover,
+.btn-leer:hover,
+.btn-volver:hover,
+.btn-enviar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(196, 119, 90, 0.4);
+}
+
+.btn-principal:hover::before,
+.btn-compartir:hover::before,
+.btn-leer:hover::before,
+.btn-volver:hover::before,
+.btn-enviar:hover::before {
+    opacity: 1;
+}
+
+.btn-secundario {
+    background: transparent;
+    color: var(--acento-terracota);
+    border: 2px solid var(--acento-terracota);
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+.btn-secundario::before {
+    content: '↗';
+    margin-right: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn-secundario:hover {
+    background: var(--acento-terracota);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(196, 119, 90, 0.3);
+}
+
+.btn-secundario:hover::before {
+    opacity: 1;
+}
+
+.btn-cerrar {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--texto-oscuro);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-cerrar:hover {
+    background: rgba(196, 119, 90, 0.1);
+    transform: rotate(90deg);
+}
+
+.btn-enviar:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* TARJETAS DE TESTIMONIOS */
+.testimonios-grid {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+}
+
+.testimonio-card {
+    padding: 35px 30px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: slideInUp 0.6s ease-out;
+    animation-fill-mode: backwards;
+}
+
+.testimonio-card:nth-child(1) { animation-delay: 0.1s; }
+.testimonio-card:nth-child(2) { animation-delay: 0.2s; }
+.testimonio-card:nth-child(3) { animation-delay: 0.3s; }
+.testimonio-card:nth-child(4) { animation-delay: 0.4s; }
+
+.testimonio-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(196, 119, 90, 0.25);
+}
+
+.testimonio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(196, 119, 90, 0.1);
+}
+
+.testimonio-autor {
+    font-weight: 600;
+    color: var(--acento-terracota);
+    font-size: 1.1rem;
+    position: relative;
+}
+
+.testimonio-autor::before {
+    content: '👤';
+    margin-right: 8px;
+    opacity: 0.7;
+}
+
+.testimonio-info {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    font-weight: 400;
+}
+
+.testimonio-extracto {
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.testimonio-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(196, 119, 90, 0.1);
+}
+
+.respuestas-count {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    position: relative;
+}
+
+.respuestas-count::before {
+    content: '💬';
+    margin-right: 6px;
+}
+
+/* INFORMACIÓN DE USUARIO */
+.usuario-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px;
+    margin-bottom: 40px;
+    animation: slideInUp 0.6s ease-out 0.2s backwards;
+}
+
+.saludo {
+    font-size: 1.2rem;
+    font-weight: 500;
+    position: relative;
+}
+
+.saludo::before {
+    content: '👋';
+    margin-right: 10px;
+}
+
+/* ACCIONES */
+.acciones {
+    margin-bottom: 40px;
+    text-align: center;
+    animation: slideInUp 0.6s ease-out 0.3s backwards;
+}
+
+/* SIN TESTIMONIOS */
+.sin-testimonios {
+    text-align: center;
+    padding: 80px 40px;
+    animation: fadeIn 0.8s ease-out 0.5s backwards;
+}
+
+.sin-testimonios::before {
+    content: '📝';
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 20px;
+}
+
+/* MODAL INFORMATIVO */
+.modal-informativo {
+    max-width: 750px;
+    padding: 45px 40px;
+}
+
+.modal-informativo .modal-header {
+    text-align: center;
+    margin-bottom: 35px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.modal-informativo .modal-titulo {
+    font-size: 1.8rem;
+    color: var(--acento-terracota);
+    position: relative;
+}
+
+.modal-informativo .modal-titulo::before {
+    content: '💭';
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.modal-info-content {
+    text-align: left;
+    line-height: 1.7;
+}
+
+.info-academica {
+    background: linear-gradient(135deg, #E8F5E8, #D4F5D4);
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    border-left: 5px solid #4CAF50;
+    position: relative;
+}
+
+.info-academica::before {
+    content: '🎓';
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 1.5rem;
+}
+
+.info-academica h3 {
+    color: #2D5A2D;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    font-family: 'Lora', serif;
+}
+
+.info-academica p {
+    color: #2D5A2D;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.info-autores {
+    background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    border-left: 5px solid #2196F3;
+    position: relative;
+}
+
+.info-autores::before {
+    content: '👥';
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 1.5rem;
+}
+
+.info-autores h3 {
+    color: #1565C0;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    font-family: 'Lora', serif;
+}
+
+.info-autores p {
+    color: #1565C0;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.info-contenido {
+    margin-bottom: 25px;
+}
+
+.info-contenido h3 {
+    color: var(--acento-terracota);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    font-family: 'Lora', serif;
+}
+
+.info-contenido p {
+    font-size: 1.05rem;
+    color: var(--texto-oscuro);
+    margin: 0;
+}
+
+.consentimiento-info {
+    background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    border-left: 5px solid #FF9800;
+    position: relative;
+}
+
+.consentimiento-info::before {
+    content: '📋';
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 1.5rem;
+}
+
+.consentimiento-info h3 {
+    color: #E65100;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    font-family: 'Lora', serif;
+}
+
+.consentimiento-info p {
+    color: #E65100;
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.consentimiento-info p:last-child {
+    margin-bottom: 0;
+}
+
+.mensaje-empatico {
+    background: linear-gradient(135deg, #FFF8E1, #FFF3C4);
+    padding: 25px;
+    border-radius: 16px;
+    border-left: 5px solid var(--acento-terracota);
+    font-weight: 500;
+    position: relative;
+    margin-bottom: 35px;
+    font-size: 1.1rem !important;
+    color: var(--texto-oscuro) !important;
+}
+
+.mensaje-empatico::before {
+    content: '🤗';
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 1.3rem;
+}
+
+.botones-modal {
+    display: flex;
+    gap: 15px;
+    flex-direction: column;
+}
+
+.btn-modal-acepto {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 18px 32px;
+    background: var(--gradiente-header);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 16px rgba(196, 119, 90, 0.3);
+}
+
+.btn-modal-acepto:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(196, 119, 90, 0.4);
+}
+
+.btn-modal-rechazo {
+    width: 100%;
+    font-size: 1rem;
+    padding: 14px 28px;
+    background: transparent;
+    color: #C62828;
+    border: 2px solid #C62828;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 500;
+}
+
+.btn-modal-rechazo:hover {
+    background: #C62828;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(198, 40, 40, 0.3);
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-contenido {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--tarjeta-blanca);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--sombra-pronunciada);
+    animation: slideInUp 0.4s ease-out;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(196, 119, 90, 0.1);
+}
+
+.modal-titulo {
+    font-size: 1.6rem;
+    color: var(--acento-terracota);
+}
+
+/* AVISOS */
+.aviso {
+    background: linear-gradient(135deg, #FFF8E1, #FFF3C4);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border-left: 4px solid var(--acento-terracota);
+    position: relative;
+}
+
+.aviso::before {
+    content: '💡';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1.2rem;
+}
+
+/* OPCIONES DE ANONIMATO */
+.opciones-anonimato {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: rgba(196, 119, 90, 0.05);
+    border-radius: 12px;
+}
+
+.opcion-radio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.opcion-radio:hover {
+    background: rgba(196, 119, 90, 0.1);
+}
+
+.opcion-radio input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--acento-terracota);
+}
+
+/* CONTADORES DE CARACTERES */
+.textarea-container {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.contador-caracteres {
+    position: absolute;
+    bottom: 12px;
+    right: 18px;
+    font-size: 12px;
+    opacity: 0.7;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 4px 8px;
+    border-radius: 6px;
+    backdrop-filter: blur(10px);
+}
+
+/* MENSAJES */
+.mensaje-exito,
+.mensaje-error {
+    padding: 18px 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    font-weight: 500;
+    animation: slideInUp 0.4s ease-out;
+}
+
+.mensaje-exito {
+    background: linear-gradient(135deg, #E8F5E8, #D4F5D4);
+    color: #2D5A2D;
+    border-left: 4px solid #4CAF50;
+}
+
+.mensaje-error {
+    background: linear-gradient(135deg, #FFEBEE, #FFD6DD);
+    color: #C62828;
+    border-left: 4px solid #F44336;
+}
+
+.mensaje-exito::before {
+    content: '✅ ';
+}
+
+.mensaje-error::before {
+    content: '❌ ';
+}
+
+/* ESTILOS ESPECÍFICOS DE TESTIMONIO.PHP */
+.testimonio-principal {
+    padding: 50px 45px;
+    margin-bottom: 50px;
+    animation: slideInUp 0.6s ease-out;
+}
+
+.testimonio-principal .testimonio-header {
+    border-bottom: 3px solid rgba(196, 119, 90, 0.2);
+    padding-bottom: 25px;
+    margin-bottom: 30px;
+}
+
+.testimonio-titulo {
+    font-size: 2rem;
+    color: var(--acento-terracota);
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.testimonio-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(196, 119, 90, 0.1);
+    border-radius: 8px;
+}
+
+.testimonio-contenido {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+/* SECCIÓN DE RESPUESTAS */
+.seccion-respuestas {
+    padding: 50px 45px;
+    margin-bottom: 40px;
+    animation: slideInUp 0.6s ease-out 0.2s backwards;
+}
+
+.seccion-titulo {
+    font-size: 1.6rem;
+    color: var(--acento-terracota);
+    margin-bottom: 30px;
+    border-bottom: 3px solid rgba(196, 119, 90, 0.2);
+    padding-bottom: 20px;
+}
+
+.respuesta {
+    background: linear-gradient(135deg, #F9F9F9, #F5F5F5);
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--acento-terracota);
+    transition: all 0.3s ease;
+    animation: slideInLeft 0.5s ease-out;
+}
+
+.respuesta:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 16px rgba(196, 119, 90, 0.15);
+}
+
+.respuesta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.respuesta-autor {
+    font-weight: 500;
+    color: var(--acento-terracota);
+    font-size: 1.05rem;
+}
+
+.respuesta-fecha {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.respuesta-contenido {
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+.sin-respuestas {
+    text-align: center;
+    padding: 50px 30px;
+    opacity: 0.7;
+}
+
+/* FORMULARIO DE RESPUESTA */
+.formulario-respuesta {
+    padding: 50px 45px;
+    animation: slideInUp 0.6s ease-out 0.4s backwards;
+}
+
+/* DESPEDIDA PERSONALIZADA */
+.despedida-contenido {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.despedida-icono {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.despedida-titulo {
+    font-size: 1.8rem;
+    color: var(--acento-terracota);
+    margin-bottom: 20px;
+    font-family: 'Lora', serif;
+}
+
+.despedida-mensaje {
+    font-size: 1.1rem;
+    color: var(--texto-oscuro);
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.despedida-submensaje {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.despedida-botones {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* MODAL CONFIRMACIÓN PERSONALIZADO */
+.modal-confirmacion {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 1001;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-confirmacion .modal-contenido {
+    max-width: 450px;
+    padding: 35px 30px;
+    text-align: center;
+}
+
+.confirmacion-icono {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.confirmacion-titulo {
+    font-size: 1.4rem;
+    color: var(--acento-terracota);
+    margin-bottom: 15px;
+    font-family: 'Lora', serif;
+}
+
+.confirmacion-mensaje {
+    font-size: 1rem;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.confirmacion-botones {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.btn-confirmar {
+    background: #C62828;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-confirmar:hover {
+    background: #B71C1C;
+    transform: translateY(-2px);
+}
+
+.btn-cancelar {
+    background: transparent;
+    color: var(--acento-terracota);
+    border: 2px solid var(--acento-terracota);
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-cancelar:hover {
+    background: var(--acento-terracota);
+    color: white;
+}
+
+/* MENSAJE ERROR PERSONALIZADO */
+.modal-error {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 1001;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-error .modal-contenido {
+    max-width: 400px;
+    padding: 30px 25px;
+    text-align: center;
+}
+
+.error-icono {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: block;
+    color: #C62828;
+}
+
+.error-titulo {
+    font-size: 1.3rem;
+    color: #C62828;
+    margin-bottom: 10px;
+    font-family: 'Lora', serif;
+}
+
+.error-mensaje {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.btn-error-ok {
+    background: #C62828;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-error-ok:hover {
+    background: #B71C1C;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .foro {
+        padding: 20px 15px;
+    }
+    
+    .testimonios-grid {
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .bienvenida-contenido {
+        padding: 40px 25px;
+        max-width: 90%;
+    }
+
+    .bienvenida h1 {
+        font-size: 2.2rem;
+    }
+
+    .bienvenida .subtitulo {
+        font-size: 1.1rem;
+    }
+
+    /* Header responsive */
+    .header {
+        padding: 30px 20px;
+        margin-bottom: 30px;
+    }
+
+    .header h1 {
+        font-size: 2.2rem;
+    }
+
+    .header .subtitulo {
+        font-size: 1.1rem;
+    }
+
+    /* Usuario info responsive */
+    .usuario-info {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        padding: 25px 20px;
+    }
+
+    .saludo {
+        font-size: 1.1rem;
+    }
+
+    /* Testimonios responsive */
+    .testimonios-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .testimonio-card {
+        padding: 30px 25px;
+        margin: 0 5px;
+    }
+
+    .testimonio-autor {
+        font-size: 1rem;
+    }
+
+    .testimonio-extracto {
+        font-size: 0.95rem;
+    }
+
+    .testimonio-footer {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* Modal responsive */
+    .modal-contenido {
+        padding: 30px 25px;
+        width: 95%;
+        margin: 10px;
+    }
+
+    .modal-informativo {
+        padding: 35px 25px;
+    }
+
+    .modal-titulo {
+        font-size: 1.4rem;
+    }
+
+    .info-academica,
+    .info-autores,
+    .consentimiento-info {
+        padding: 20px;
+    }
+
+    .info-academica h3,
+    .info-autores h3,
+    .consentimiento-info h3,
+    .info-contenido h3 {
+        font-size: 1.2rem;
+    }
+
+    /* Botones responsive */
+    .botones-modal {
+        gap: 12px;
+    }
+
+    .btn-modal-acepto,
+    .btn-modal-rechazo {
+        font-size: 1rem;
+        padding: 16px 24px;
+    }
+
+    /* Testimonio individual responsive */
+    .container {
+        padding: 20px 15px;
+    }
+
+    .testimonio-principal,
+    .seccion-respuestas,
+    .formulario-respuesta {
+        padding: 35px 25px;
+    }
+
+    .testimonio-titulo {
+        font-size: 1.6rem;
+    }
+
+    .testimonio-meta {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .meta-item {
+        justify-content: center;
+        text-align: center;
+    }
+
+    /* Opciones de anonimato responsive */
+    .opciones-anonimato {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    /* Respuestas responsive */
+    .respuesta-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .respuesta {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    /* Formularios responsive */
+    .form-grupo input,
+    .form-grupo select,
+    .textarea-historia,
+    .textarea-respuesta {
+        padding: 12px 15px;
+        font-size: 16px; /* Evita zoom en iOS */
+    }
+}
+
+@media (max-width: 480px) {
+    .bienvenida {
+        padding: 15px;
+    }
+
+    .bienvenida-contenido {
+        padding: 30px 20px;
+        max-width: 95%;
+    }
+
+    .bienvenida h1 {
+        font-size: 1.9rem;
+        margin-bottom: 15px;
+    }
+
+    .bienvenida .subtitulo {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+
+    /* Header muy pequeño */
+    .header {
+        padding: 25px 15px;
+        margin-bottom: 25px;
+    }
+
+    .header h1 {
+        font-size: 1.8rem;
+    }
+
+    .header .subtitulo {
+        font-size: 1rem;
+    }
+
+    /* Tarjetas muy pequeñas */
+    .testimonio-card {
+        padding: 25px 20px;
+        margin: 0;
+    }
+
+    .testimonio-autor {
+        font-size: 0.95rem;
+    }
+
+    .testimonio-info {
+        font-size: 0.85rem;
+    }
+
+    .testimonio-extracto {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    /* Usuario info muy pequeño */
+    .usuario-info {
+        padding: 20px 15px;
+        gap: 15px;
+    }
+
+    .saludo {
+        font-size: 1rem;
+    }
+
+    /* Botones más pequeños */
+    .btn-principal,
+    .btn-compartir {
+        padding: 14px 24px;
+        font-size: 15px;
+    }
+
+    .btn-secundario {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    /* Modal muy pequeño */
+    .modal-contenido {
+        padding: 25px 20px;
+        width: 98%;
+        margin: 5px;
+    }
+
+    .modal-informativo {
+        padding: 30px 20px;
+    }
+
+    .modal-titulo {
+        font-size: 1.3rem;
+    }
+
+    .modal-informativo .modal-titulo::before {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .info-academica,
+    .info-autores,
+    .consentimiento-info,
+    .mensaje-empatico {
+        padding: 18px;
+        margin-bottom: 20px;
+    }
+
+    .info-academica h3,
+    .info-autores h3,
+    .consentimiento-info h3,
+    .info-contenido h3 {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+    }
+
+    .info-academica p,
+    .info-autores p,
+    .consentimiento-info p,
+    .info-contenido p {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    /* Botones despedida responsive */
+    .despedida-botones {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .confirmacion-botones {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Formularios muy pequeños */
+    .form-grupo {
+        margin-bottom: 20px;
+    }
+
+    .form-grupo label {
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+    }
+
+    .form-grupo input,
+    .form-grupo select {
+        padding: 12px 14px;
+    }
+
+    /* Textarea responsive */
+    .textarea-historia,
+    .textarea-respuesta {
+        min-height: 120px;
+        padding: 12px 14px;
+    }
+
+    .contador-caracteres {
+        font-size: 11px;
+        bottom: 10px;
+        right: 14px;
+    }
+
+    /* Testimonios individuales muy pequeños */
+    .container {
+        padding: 15px 10px;
+    }
+
+    .testimonio-principal,
+    .seccion-respuestas,
+    .formulario-respuesta {
+        padding: 25px 20px;
+    }
+
+    .testimonio-titulo {
+        font-size: 1.4rem;
+        line-height: 1.3;
+    }
+
+    .testimonio-contenido {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .respuesta {
+        padding: 18px;
+    }
+
+    .respuesta-autor {
+        font-size: 1rem;
+    }
+
+    .respuesta-contenido {
+        font-size: 0.95rem;
+    }
+
+    /* Navegación responsive */
+    .navegacion {
+        margin-bottom: 25px;
+    }
+
+    .btn-volver {
+        font-size: 14px;
+        padding: 10px 16px;
+    }
+}
+
+/* RESPONSIVE PARA PANTALLAS GRANDES */
+@media (min-width: 1400px) {
+    .foro {
+        max-width: 1400px;
+        padding: 40px;
+    }
+
+    .container {
+        max-width: 1000px;
+        padding: 40px 30px;
+    }
+
+    .testimonios-grid {
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 35px;
+    }
+
+    .testimonio-card {
+        padding: 40px 35px;
+    }
+
+    .header {
+        padding: 50px 40px;
+        margin-bottom: 60px;
+    }
+
+    .header h1 {
+        font-size: 3.2rem;
+    }
+
+    .usuario-info {
+        padding: 30px 40px;
+        margin-bottom: 50px;
+    }
+}
+
+/* LANDSCAPE MODE MÓVIL */
+@media (max-height: 500px) and (orientation: landscape) {
+    .bienvenida {
+        padding: 10px;
+    }
+    
+    .bienvenida-contenido {
+        padding: 20px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    .bienvenida h1 {
+        font-size: 1.6rem;
+        margin-bottom: 10px;
+    }
+    
+    .bienvenida .subtitulo {
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+    }
+    
+    .form-grupo {
+        margin-bottom: 15px;
+    }
+    
+    .modal-contenido {
+        max-height: 85vh;
+        padding: 20px;
+    }
+}

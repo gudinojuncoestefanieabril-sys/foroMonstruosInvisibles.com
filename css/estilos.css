@@ -1,0 +1,617 @@
+:root {
+    --fondo-principal: #FDF6EC;
+    --acento-terracota: #C4775A;
+    --texto-oscuro: #3D2B1F;
+    --tarjeta-blanca: #FFFAF4;
+    --sombra-suave: 0 4px 12px rgba(196, 119, 90, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--fondo-principal);
+    color: var(--texto-oscuro);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Lora', serif;
+}
+
+/* PANTALLA DE BIENVENIDA */
+.bienvenida {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.bienvenida-contenido {
+    background: var(--tarjeta-blanca);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: var(--sombra-suave);
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+.bienvenida h1 {
+    font-size: 2.5rem;
+    color: var(--acento-terracota);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.bienvenida .subtitulo {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    opacity: 0.8;
+}
+
+.form-grupo {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-grupo label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-grupo input,
+.form-grupo select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #E5E5E5;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+.form-grupo input:focus,
+.form-grupo select:focus {
+    outline: none;
+    border-color: var(--acento-terracota);
+}
+
+.btn-principal {
+    background: var(--acento-terracota);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.btn-principal:hover {
+    background: #B8684D;
+    transform: translateY(-1px);
+}
+
+/* FORO PRINCIPAL */
+.foro {
+    display: none;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    color: var(--acento-terracota);
+    margin-bottom: 10px;
+}
+
+.header .subtitulo {
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+.usuario-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--tarjeta-blanca);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--sombra-suave);
+    margin-bottom: 30px;
+}
+
+.saludo {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.btn-secundario {
+    background: transparent;
+    color: var(--acento-terracota);
+    border: 2px solid var(--acento-terracota);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-secundario:hover {
+    background: var(--acento-terracota);
+    color: white;
+}
+
+.acciones {
+    margin-bottom: 30px;
+}
+
+.btn-compartir {
+    background: var(--acento-terracota);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-compartir:hover {
+    background: #B8684D;
+    transform: translateY(-1px);
+}
+
+/* TESTIMONIOS */
+.testimonios-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+.testimonio-card {
+    background: var(--tarjeta-blanca);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.3s;
+}
+
+.testimonio-card:hover {
+    transform: translateY(-2px);
+}
+
+.testimonio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 15px;
+}
+
+.testimonio-autor {
+    font-weight: 500;
+    color: var(--acento-terracota);
+}
+
+.testimonio-info {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.testimonio-extracto {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.testimonio-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.respuestas-count {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.btn-leer {
+    background: var(--acento-terracota);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+}
+
+.btn-leer:hover {
+    background: #B8684D;
+}
+
+.sin-testimonios {
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--tarjeta-blanca);
+    border-radius: 12px;
+    box-shadow: var(--sombra-suave);
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.modal-contenido {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--tarjeta-blanca);
+    padding: 30px;
+    border-radius: 16px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-titulo {
+    font-size: 1.5rem;
+    color: var(--acento-terracota);
+}
+
+.btn-cerrar {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--texto-oscuro);
+}
+
+.aviso {
+    background: #FFF8E1;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--acento-terracota);
+}
+
+.opciones-anonimato {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.opcion-radio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.textarea-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.textarea-historia {
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+    border: 2px solid #E5E5E5;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+.textarea-historia:focus {
+    outline: none;
+    border-color: var(--acento-terracota);
+}
+
+.contador-caracteres {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* MENSAJES */
+.mensaje-exito {
+    background: #E8F5E8;
+    color: #2D5A2D;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #4CAF50;
+}
+
+.mensaje-error {
+    background: #FFEBEE;
+    color: #C62828;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #F44336;
+}
+
+/* ESTILOS ESPECÍFICOS DE TESTIMONIO.PHP */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* NAVEGACIÓN */
+.navegacion {
+    margin-bottom: 30px;
+}
+
+.btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--acento-terracota);
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-volver:hover {
+    background: #B8684D;
+    transform: translateY(-1px);
+}
+
+/* TESTIMONIO PRINCIPAL */
+.testimonio-principal {
+    background: var(--tarjeta-blanca);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: var(--sombra-suave);
+    margin-bottom: 40px;
+}
+
+.testimonio-principal .testimonio-header {
+    border-bottom: 2px solid #F5F5F5;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.testimonio-titulo {
+    font-size: 1.8rem;
+    color: var(--acento-terracota);
+    margin-bottom: 10px;
+}
+
+.testimonio-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.testimonio-contenido {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.no-encontrado {
+    background: var(--tarjeta-blanca);
+    padding: 60px 40px;
+    border-radius: 16px;
+    box-shadow: var(--sombra-suave);
+    text-align: center;
+}
+
+.no-encontrado h2 {
+    color: var(--acento-terracota);
+    margin-bottom: 15px;
+}
+
+/* SECCIÓN DE RESPUESTAS */
+.seccion-respuestas {
+    background: var(--tarjeta-blanca);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: var(--sombra-suave);
+    margin-bottom: 30px;
+}
+
+.seccion-titulo {
+    font-size: 1.5rem;
+    color: var(--acento-terracota);
+    margin-bottom: 25px;
+    border-bottom: 2px solid #F5F5F5;
+    padding-bottom: 15px;
+}
+
+.respuesta {
+    background: #F9F9F9;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--acento-terracota);
+}
+
+.respuesta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.respuesta-autor {
+    font-weight: 500;
+    color: var(--acento-terracota);
+}
+
+.respuesta-fecha {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.respuesta-contenido {
+    line-height: 1.6;
+}
+
+.sin-respuestas {
+    text-align: center;
+    padding: 40px 20px;
+    opacity: 0.7;
+}
+
+/* FORMULARIO DE RESPUESTA */
+.formulario-respuesta {
+    background: var(--tarjeta-blanca);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: var(--sombra-suave);
+}
+
+.textarea-respuesta {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 2px solid #E5E5E5;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+.textarea-respuesta:focus {
+    outline: none;
+    border-color: var(--acento-terracota);
+}
+
+.btn-enviar {
+    background: var(--acento-terracota);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-enviar:hover {
+    background: #B8684D;
+    transform: translateY(-1px);
+}
+
+.btn-enviar:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .bienvenida-contenido {
+        padding: 30px 20px;
+    }
+
+    .bienvenida h1 {
+        font-size: 2rem;
+    }
+
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .usuario-info {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .testimonios-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-contenido {
+        padding: 20px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .testimonio-principal {
+        padding: 25px 20px;
+    }
+
+    .seccion-respuestas {
+        padding: 25px 20px;
+    }
+
+    .formulario-respuesta {
+        padding: 25px 20px;
+    }
+
+    .testimonio-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .opciones-anonimato {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .respuesta-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
